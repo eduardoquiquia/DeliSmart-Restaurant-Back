@@ -55,7 +55,7 @@ Así, todo cliente que paga en el landing tiene usuario en la pollería desde su
 
 | Proyecto | URL |
 | --- | --- |
-| Panel de la pollería | https://deli-smart-restaurant-front.vercel.app |
+| Panel de la pollería | https://deli-smart-restaurant-front-three.vercel.app |
 | Backend admin | https://delismart-admin-saas-back-nqp6.onrender.com |
 
 En Render: `CORS_ALLOWED_ORIGINS` con la URL del panel, `ADMIN_SAAS_API_URL` con el backend admin, el mismo `INTERNAL_API_TOKEN` del admin y `DJANGO_SECRET_KEY`. `ALLOWED_HOSTS` y `PUBLIC_BASE_URL` toman solos el dominio de Render (`RENDER_EXTERNAL_HOSTNAME` y `RENDER_EXTERNAL_URL`).
