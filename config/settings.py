@@ -157,7 +157,7 @@ SIMPLE_JWT = {
 # En Render (RENDER=true) apunta por defecto al backend admin desplegado.
 ADMIN_SAAS_API_URL = (
     os.environ.get('ADMIN_SAAS_API_URL')
-    or ('https://delismart-admin-saas-back.onrender.com' if os.environ.get('RENDER') else '')
+    or ('https://delismart-admin-saas-back-nqp6.onrender.com' if os.environ.get('RENDER') else '')
 ).rstrip('/')
 INTERNAL_API_TOKEN = os.environ.get('INTERNAL_API_TOKEN', '')
 LICENSE_FALLBACK = os.environ.get('LICENSE_FALLBACK', 'local').lower()
