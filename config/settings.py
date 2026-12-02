@@ -57,6 +57,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # Sirve /static/ (CSS del admin de Django) también con DJANGO_DEBUG=false en Render.
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -111,6 +113,8 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+# Sin collectstatic en el build: WhiteNoise lee los estáticos directamente de las apps.
+WHITENOISE_USE_FINDERS = True
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -150,7 +154,11 @@ SIMPLE_JWT = {
 
 # Licencias: se consultan al backend admin con un token interno.
 
-ADMIN_SAAS_API_URL = os.environ.get('ADMIN_SAAS_API_URL', '').rstrip('/')
+# En Render (RENDER=true) apunta por defecto al backend admin desplegado.
+ADMIN_SAAS_API_URL = (
+    os.environ.get('ADMIN_SAAS_API_URL')
+    or ('https://delismart-admin-saas-back.onrender.com' if os.environ.get('RENDER') else '')
+).rstrip('/')
 INTERNAL_API_TOKEN = os.environ.get('INTERNAL_API_TOKEN', '')
 LICENSE_FALLBACK = os.environ.get('LICENSE_FALLBACK', 'local').lower()
 LICENSE_CACHE_SECONDS = int(os.environ.get('LICENSE_CACHE_SECONDS', '300'))
