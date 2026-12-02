@@ -77,17 +77,19 @@ Cada cambio de estado de un pedido de WhatsApp avisa al cliente en el mismo chat
 | Servicio | Variables | Código |
 | --- | --- | --- |
 | Meta WhatsApp Cloud API | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` | `whatsapp/servicios/cliente_whatsapp.py`, `whatsapp/views.py` |
-| OpenAI (`gpt-4o-mini`) | `OPENAI_API_KEY`, `OPENAI_MODEL` | `whatsapp/servicios/asistente.py`, `herramientas.py` |
+| Asistente IA: Gemini (`gemini-3.5-flash-lite`, plan gratis) u OpenAI | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS` (o `OPENAI_API_KEY`, `OPENAI_MODEL`) | `whatsapp/servicios/asistente.py`, `herramientas.py` |
 | Google Maps Routes API | `GOOGLE_MAPS_API_KEY` | `whatsapp/servicios/rutas.py` |
 
-**Modo simulado.** `INTEGRATIONS_MOCK=true` (por defecto) simula todo: los mensajes no salen a Meta, el asistente usa reglas en vez de OpenAI y la distancia se estima en línea recta × 1.3 a 25 km/h. Con `false`, cada servicio se activa solo si tiene sus claves. `GET /api/v1/integraciones/` muestra qué está simulado y qué claves faltan.
+**Modo simulado.** `INTEGRATIONS_MOCK=true` (por defecto) simula WhatsApp y Maps: los mensajes no salen a Meta y la distancia se estima en línea recta × 1.3 a 25 km/h. Con `false`, cada servicio se activa solo si tiene sus claves. `GET /api/v1/integraciones/` muestra qué está simulado y qué claves faltan.
+
+**Asistente IA.** Con `GEMINI_API_KEY` (u `OPENAI_API_KEY`) el chat lo responde un LLM real aunque `INTEGRATIONS_MOCK=true`: recibe la carta y el estado del pedido en el prompt y arma el pedido con function calling. Si el modelo está saturado prueba los de `GEMINI_FALLBACK_MODELS`, y si todo falla responde el asistente por reglas. `IA_MOCK=true` fuerza las reglas.
 
 ### Pendiente de credenciales (`TODO(credenciales)` en el código)
 
 - [ ] Meta: app de negocio con WhatsApp, número verificado, token permanente de usuario del sistema y permisos `whatsapp_business_messaging` y `whatsapp_business_management` aprobados.
 - [ ] Registrar el webhook `https://<dominio>/api/whatsapp/webhook/` con `WHATSAPP_VERIFY_TOKEN` y suscribir el campo `messages`. Meta exige HTTPS público.
 - [ ] Guardar en cada restaurante su `whatsapp_phone_number_id`: así el webhook sabe a qué pollería va cada mensaje.
-- [ ] `OPENAI_API_KEY` con saldo.
+- [ ] `GEMINI_API_KEY` (gratis en Google AI Studio) u `OPENAI_API_KEY` con saldo.
 - [ ] `GOOGLE_MAPS_API_KEY` con la Routes API habilitada.
 - [ ] Producción: procesar el webhook en una cola (Celery/RQ) para responder a Meta en menos de 5 s, y guardar los medios en un almacenamiento externo.
 

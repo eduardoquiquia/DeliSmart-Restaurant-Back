@@ -179,6 +179,17 @@ WHATSAPP_API_VERSION = os.environ.get('WHATSAPP_API_VERSION', 'v21.0')
 OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
 OPENAI_MODEL = os.environ.get('OPENAI_MODEL', 'gpt-4o-mini')
 
+# Asistente IA. Si hay GEMINI_API_KEY usa Gemini (plan gratuito de Google AI Studio); si no, OpenAI.
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+# Si el modelo principal está saturado (503/429), se prueban estos en orden.
+GEMINI_FALLBACK_MODELS = [
+    m.strip() for m in os.environ.get('GEMINI_FALLBACK_MODELS', 'gemini-flash-lite-latest,gemini-3.1-flash-lite').split(',')
+    if m.strip()
+]
+# true: el asistente usa reglas aunque haya clave de IA (las pruebas lo activan).
+IA_MOCK = env_bool('IA_MOCK', 'false')
+
 GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
 
 LOGGING = {

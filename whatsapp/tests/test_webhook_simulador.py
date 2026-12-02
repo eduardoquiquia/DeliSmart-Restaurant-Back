@@ -58,7 +58,7 @@ class FirmaTests(TestCase):
         self.assertFalse(firma_valida(cuerpo, firmar(cuerpo), ''))
 
 
-@override_settings(WHATSAPP_APP_SECRET=SECRETO, WHATSAPP_VERIFY_TOKEN='verificame', INTEGRATIONS_MOCK=True)
+@override_settings(WHATSAPP_APP_SECRET=SECRETO, WHATSAPP_VERIFY_TOKEN='verificame', INTEGRATIONS_MOCK=True, IA_MOCK=True)
 class WebhookTests(TestCase):
     def setUp(self):
         self.restaurante = crear_restaurante(whatsapp_phone_number_id='1234567890')
@@ -112,7 +112,7 @@ class WebhookTests(TestCase):
 MEDIA_TEMPORAL = tempfile.mkdtemp(prefix='delismart-media-')
 
 
-@override_settings(INTEGRATIONS_MOCK=True, MEDIA_ROOT=MEDIA_TEMPORAL)
+@override_settings(INTEGRATIONS_MOCK=True, IA_MOCK=True, MEDIA_ROOT=MEDIA_TEMPORAL)
 class SimuladorTests(TestCase):
     @classmethod
     def tearDownClass(cls):

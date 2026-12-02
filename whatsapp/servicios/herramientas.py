@@ -183,7 +183,7 @@ class Herramientas:
             return ''
         siguiente = faltan[0]
         if siguiente == 'platos':
-            return '¿Qué te gustaría pedir? Escribe por ejemplo: "2 pollo a la brasa entero y 1 inca kola 1.5L". Escribe *carta* para ver el menú.'
+            return '¿Qué se te antoja hoy? 😋 Puedes preguntarme qué tenemos de *pollo*, *combos* o *bebidas*, o escribir *carta* para ver todo el menú.'
         if siguiente == 'ubicacion':
             return '📍 Envíanos tu *ubicación* (clip ➜ Ubicación) y la dirección con alguna referencia para calcular el delivery.'
         if siguiente == 'metodo_pago':
