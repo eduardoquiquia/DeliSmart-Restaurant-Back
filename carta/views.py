@@ -34,7 +34,7 @@ class PlatoSerializer(serializers.ModelSerializer):
         model = Plato
         fields = (
             'id', 'categoria', 'categoria_nombre', 'nombre', 'descripcion', 'precio', 'imagen',
-            'disponible', 'alias', 'creado_en', 'actualizado_en',
+            'image_url', 'disponible', 'alias', 'creado_en', 'actualizado_en',
         )
         read_only_fields = ('id', 'creado_en', 'actualizado_en')
 
@@ -42,6 +42,13 @@ class PlatoSerializer(serializers.ModelSerializer):
         if value <= 0:
             raise serializers.ValidationError('El precio debe ser mayor a cero.')
         return value
+
+    def save(self, **kwargs):
+        plato = super().save(**kwargs)
+        # Con un enlace externo, el archivo subido sobra: se borra para no ocupar disco.
+        if plato.image_url and plato.imagen:
+            plato.imagen.delete(save=True)
+        return plato
 
 
 class CategoriaViewSet(TenantViewSet):

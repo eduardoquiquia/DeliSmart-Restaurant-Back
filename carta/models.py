@@ -25,6 +25,8 @@ class Plato(TenantModel):
     descripcion = models.CharField(max_length=500, blank=True)
     precio = models.DecimalField(max_digits=8, decimal_places=2)
     imagen = models.ImageField(upload_to='platos/', blank=True)
+    # Alternativa a subir el archivo: un enlace externo no ocupa disco ni base de datos.
+    image_url = models.URLField(max_length=500, blank=True)
     disponible = models.BooleanField(default=True)
     # Palabras extra con las que el cliente pide el plato por WhatsApp ("1/4", "cuarto").
     alias = models.CharField(max_length=255, blank=True)
